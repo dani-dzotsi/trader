@@ -78,6 +78,28 @@ class StrategyRepository:
         )
         return record
 
+    def update_decision_outcome(
+        self,
+        decision_id: str,
+        outcome: DecisionOutcome,
+        *,
+        reason: str | None = None,
+    ) -> TradingDecisionRecord:
+        with Session(self._engine) as session:
+            record = session.scalar(
+                select(TradingDecisionRecord).where(
+                    TradingDecisionRecord.decision_id == decision_id
+                )
+            )
+            if record is None:
+                raise KeyError(f"TradingDecisionRecord not found: {decision_id}")
+            record.outcome = outcome.value
+            if reason is not None:
+                record.reason = reason[:255]
+            session.commit()
+            session.refresh(record)
+        return record
+
     def list_decisions(self, symbol: str, limit: int = 100) -> list[TradingDecisionRecord]:
         stmt = (
             select(TradingDecisionRecord)

@@ -7,6 +7,7 @@ from app.core.config import get_settings
 from app.execution.models import TradeOrder  # noqa: F401
 from app.features.models import MarketFeature, MarketRegimeRecord  # noqa: F401
 from app.market.models import Base
+from app.risk.models import RiskEventRecord  # noqa: F401
 from app.strategies.models import TradingDecisionRecord, TradingStrategyRecord  # noqa: F401
 
 config = context.config
