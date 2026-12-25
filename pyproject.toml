@@ -15,6 +15,10 @@ dependencies = [
     "pandas>=2.2.3",
     "numpy>=2.1.0",
     "python-dotenv>=1.0.1",
+    "scikit-learn>=1.6.0",
+    "xgboost>=2.1.0",
+    "joblib>=1.4.0",
+    "mlflow>=2.19.0",
 ]
 
 [dependency-groups]

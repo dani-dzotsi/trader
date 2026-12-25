@@ -1,4 +1,4 @@
-.PHONY: help setup db-up db-down db-logs db-ps migrate api test test-unit test-integration lint format check check-mt5
+.PHONY: help setup db-up db-down db-logs db-ps migrate api test test-unit test-integration lint format check check-mt5 frontend-install frontend-dev frontend-build
 
 SHELL := /bin/bash
 
@@ -47,3 +47,12 @@ check: lint test ## Run linter and full test suite
 
 check-mt5: ## Run Windows MT5 demo diagnostic script
 	uv run python -m scripts.check_mt5
+
+frontend-install: ## Install React + TypeScript dashboard dependencies
+	cd frontend && npm install
+
+frontend-dev: ## Run Vite React dashboard dev server
+	cd frontend && npm run dev
+
+frontend-build: ## Type-check and build React dashboard
+	cd frontend && npm run build

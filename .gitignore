@@ -29,5 +29,9 @@ logs/
 models/artifacts/
 mlruns/
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
 # OS
 .DS_Store
