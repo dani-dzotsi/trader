@@ -1,4 +1,4 @@
-.PHONY: help setup db-up db-down db-logs db-ps migrate api test test-unit test-integration lint format check check-mt5 frontend-install frontend-dev frontend-build
+.PHONY: help setup db-up db-down db-logs db-ps migrate api test test-unit test-integration lint format check check-mt5 run-bot-once run-bot frontend-install frontend-dev frontend-build
 
 SHELL := /bin/bash
 
@@ -47,6 +47,12 @@ check: lint test ## Run linter and full test suite
 
 check-mt5: ## Run Windows MT5 demo diagnostic script
 	uv run python -m scripts.check_mt5
+
+run-bot-once: ## Run a single mock trading loop cycle
+	uv run python -m scripts.run_bot --once
+
+run-bot: ## Run continuous mock trading loop (safe/disabled unless configured)
+	uv run python -m scripts.run_bot
 
 frontend-install: ## Install React + TypeScript dashboard dependencies
 	cd frontend && npm install
